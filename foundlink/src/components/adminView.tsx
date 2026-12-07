@@ -231,6 +231,9 @@ export default function AdminView() {
               <p className="text-sm">
                 {it.city} • {it.status}
               </p>
+              <p className="text-sm">
+                {it.type=="lost"?"Lost Item":"Found Item"}
+              </p>
 
               <p className="mb-3 text-sm">{it.resolveStatus}</p>
 

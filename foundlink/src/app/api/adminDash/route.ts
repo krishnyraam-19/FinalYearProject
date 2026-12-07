@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import Item from "@/models/item";
+import Users from "@/models/user";
 
 export async function GET() {
   try {
@@ -8,6 +9,8 @@ export async function GET() {
 
     const totalLost = await Item.countDocuments({ type: "lost" });
     const totalFound = await Item.countDocuments({ type: "found" });
+    const totalResolved = await Item.countDocuments({ resolveStatus: "RESOLVED"});
+    const totalVolunteer = await Users.countDocuments({ role: "volunteer"});
 
     const pendingPosts = await Item.countDocuments({ status: "PENDING" });
     const approvedPosts = await Item.countDocuments({ status: "APPROVED" });
@@ -70,7 +73,9 @@ export async function GET() {
         totalFound,
         pendingPosts,
         approvedPosts,
-        rejectedPosts
+        rejectedPosts,
+        totalResolved,
+        totalVolunteer
       },
       statusData: [
         { name: "Pending", value: pendingPosts },

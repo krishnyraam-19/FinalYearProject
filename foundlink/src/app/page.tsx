@@ -1,9 +1,57 @@
+"use client";
+
+
 import Link from "next/link";
 import MainHeader from "@/components/mainHeader";
 import Footer from "@/components/footer";
+import { useEffect, useState } from "react";
+
+type DashboardData = {
+  cards: {
+    totalLost: number;
+    totalFound: number;
+    pendingPosts: number;
+    approvedPosts: number;
+    rejectedPosts: number;
+    totalResolved: number;
+    totalVolunteer: number;
+    totalClaimants: number;
+  };
+
+  statusData: {
+    name: string;
+    value: number;
+  }[];
+  monthlyData: {
+    month: string;
+    lost: number;
+    found: number;
+  }[];
+};
 
 
 export default function Home() {
+
+  const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+  
+    useEffect(() => {
+      async function getDashboardData() {
+        const res = await fetch("/api/adminDash");
+        const data: DashboardData = await res.json();
+        setDashboardData(data);
+      }
+  
+      getDashboardData();
+    }, []);
+
+    if (!dashboardData) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6 text-white">
+        <p className="text-emerald-300">Loading dashboard...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-slate-950 text-white">
 
@@ -50,12 +98,13 @@ export default function Home() {
             </h2>
 
             <div className="grid grid-cols-2 gap-4">
-              <Card title="120+" subtitle="Items Posted" />
-              <Card title="45+" subtitle="Resolved" />
-              <Card title="30+" subtitle="Pending" />
-              <Card title="15+" subtitle="Volunteers" />
+              <Card title= {dashboardData.cards.totalLost} subtitle="Total Lost Items" />
+              <Card title= {dashboardData.cards.totalFound} subtitle="Total Found Items" />
+              <Card title={dashboardData.cards.totalResolved}  subtitle="Resolved" />
+              <Card title={dashboardData.cards.totalVolunteer + dashboardData.cards.totalClaimants }  subtitle="Registered Users" />
             </div>
-          </div>
+
+           </div>
 
         </div>
       </section>
@@ -88,8 +137,9 @@ function Card({
   title,
   subtitle,
 }: {
-  title: string;
+  title: number;
   subtitle: string;
+ 
 }) {
   return (
     <div className="rounded-2xl bg-white/10 p-6 text-center">

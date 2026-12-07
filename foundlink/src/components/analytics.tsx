@@ -21,7 +21,9 @@ type DashboardData = {
     totalFound: number;
     pendingPosts: number;
     approvedPosts: number;
-    rejectedPosts: number;
+    rejectedPosts: number; 
+    totalVolunteer: number;
+    totalClaimants: number;   
   };
   statusData: {
     name: string;
@@ -67,6 +69,8 @@ export default function DashboardPage() {
         <DashboardCard title="Pending Posts" value={dashboardData.cards.pendingPosts} />
         <DashboardCard title="Approved Posts" value={dashboardData.cards.approvedPosts} />
         <DashboardCard title="Rejected Posts" value={dashboardData.cards.rejectedPosts} />
+        <DashboardCard title="No of Volunteer" value={dashboardData.cards.totalVolunteer} />
+        <DashboardCard title="No of Claimants" value={dashboardData.cards.totalClaimants} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

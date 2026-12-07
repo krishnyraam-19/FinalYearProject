@@ -43,48 +43,68 @@ export default function EditItemForm({ item }: { item: any }) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="max-w-lg space-y-4">
-      <h1 className="text-xl font-semibold">Edit Item</h1>
-      <label htmlFor="title">Title</label>
+    <form 
+    onSubmit={onSubmit}
+    className="mx-auto my-12 w-full max-w-xl space-y-6 
+             rounded-2xl border border-gray-700 
+             bg-gray-900/40 p-8 shadow-lg"
+             
+             //onSubmit={onSubmit} className="max-w-lg space-y-4"//
+             >
+      <h1 className="text-center text-3xl font-bold">
+          Edit Item
+      </h1>
+
+      <p className="text-center text-sm text-gray-400">
+          Update your item details below.
+      </p>
+      <label htmlFor="title" className="block mb-2 font-medium">Title</label>
       <input
         id="title"
         className="border p-2 w-full"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Title"
+        className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm"
       />
-      <label htmlFor="city">Title</label>
+      <label htmlFor="city" className="block mb-2 font-medium">City</label>
       <input
         id="city"
         className="border p-2 w-full"
         value={city}
         onChange={(e) => setCity(e.target.value)}
         placeholder="City"
+        className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm"
       />
-      <label htmlFor="description">Description</label>
+      <label htmlFor="description" className="block mb-2 font-medium">Description</label>
       <textarea
         id="description"
         className="border p-2 w-full"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Description"
+        className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm"
+        rows={4}      
       />
       {/* <label htmlFor="image">Image</label> */}
+      <label className="block mb-2 font-medium"> Image </label>
       <input
         id="image"
+        className="border p-2 w-full"
         type="file"
         accept="image/*"
         onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+        className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm"
       />
       
       <div>
-          <label className="block text-sm font-medium text-gray-700">
+          <label >
             Type
           </label>
 
           <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
             <label className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm">
-              <span className="capitalize text-gray-900">Lost</span>
+              <span className="capitalize text-white-900">Lost</span>
 
               <input
                 type="radio"
@@ -92,16 +112,18 @@ export default function EditItemForm({ item }: { item: any }) {
                 value="lost"
                 checked={type === "lost"}
                   onChange={() => setType("lost")}
-                className="h-4 w-4 accent-blue-600"
+                  className="border p-2 w-full"
+                  className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm"
               />
-              <span className="capitalize text-gray-900">Found</span>
+              <span className="capitalize text-white-900">Found</span>
               <input
                 type="radio"
                 name="type"
                 value="found"
-                  checked={type === "found"}
+                  checked={type === "found"}     
                   onChange={() => setType("found")}
-                className="h-4 w-4 accent-blue-600"
+                  className="border p-2 w-full"
+                  className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm"
               />
             </label>
           </div>
@@ -109,7 +131,7 @@ export default function EditItemForm({ item }: { item: any }) {
 
       {msg && <p className="text-sm">{msg}</p>}
 
-      <button className="bg-black text-white px-4 py-2 rounded">
+      <button className="bg-white text-black px-4 py-2 rounded" className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm" font-bold >
         Save Changes here
       </button>
     </form>
