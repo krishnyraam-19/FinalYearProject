@@ -36,8 +36,8 @@ export default function SignUpForm() {
       return;
     }
 
-    if (!phone || !/^[0-9]{10}$/.test(phone)) {
-      setError("Phone number must contain 10 digits.");
+    if (!phone || !/^0[0-9]{9}$/.test(phone)) {
+      setError("Phone number must start with 0 and contain exactly 10 digits.");
       return;
     }
 
@@ -189,7 +189,7 @@ export default function SignUpForm() {
         {" "}
         <label className="mb-3 block text-sm font-bold text-slate-700">
           {" "}
-          Select Role{" "}
+          Register as{" "}
         </label>{" "}
         <div className="grid gap-4 md:grid-cols-2">
           {" "}
@@ -207,7 +207,7 @@ export default function SignUpForm() {
               required
               defaultChecked
             />{" "}
-            Claimant{" "}
+            User<br/>(I want to report lost items){" "}
           </label>{" "}
           <label
             htmlFor="volunteer"
@@ -221,7 +221,7 @@ export default function SignUpForm() {
               value="volunteer"
               className="h-4 w-4 accent-emerald-500"
             />{" "}
-            Volunteer{" "}
+            Volunteer<br />(I want to help find items){" "}
           </label>{" "}
         </div>{" "}
       </div>{" "}

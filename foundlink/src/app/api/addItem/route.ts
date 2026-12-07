@@ -4,13 +4,8 @@ import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { authOptions } from "@/lib/authOptions";
 
-
-
-
-
 export async function POST(request: any) {
   const session = await getServerSession(authOptions);
-
 
   const formData = await request.formData();
 
@@ -20,7 +15,9 @@ export async function POST(request: any) {
   const type = formData.get("type");
   const description = formData.get("description");
   const image = formData.get("image"); // File object (if uploaded)
-  
+  const dateLost = formData.get("dateLost") as string;
+  const recoveryMethod = formData.get("recoveryMethod") as string;
+  const visibility = formData.get("visibility") as string;
 
   console.log({ category, title, city, type, description, image, session });
 
@@ -60,6 +57,9 @@ export async function POST(request: any) {
     description,
     image: imageObj,
     createdBy: session?.user?.id,
+    dateLost: new Date(dateLost),
+    recoveryMethod,
+    visibility,
   });
 
   try {
@@ -70,6 +70,5 @@ export async function POST(request: any) {
   }
 }
 function auth() {
-    throw new Error("Function not implemented.");
+  throw new Error("Function not implemented.");
 }
-
