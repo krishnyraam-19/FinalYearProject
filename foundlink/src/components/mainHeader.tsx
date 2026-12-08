@@ -22,6 +22,7 @@ import {
   LogOut,
   UserPlus,
   CircleUserRound,
+  UsersRound,
 } from "lucide-react";
 
 export default function MainHeader() {
@@ -50,24 +51,24 @@ export default function MainHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-950/95 backdrop-blur">
       <nav className="flex items-center justify-between gap-4 px-6 py-5">
         {/* Website Logo */}
-<Link
-  href="/"
-  className="shrink-0 whitespace-nowrap text-xl font-black text-white"
->
-  Found<span className="text-emerald-400">Link</span> LK
-</Link>
+        <Link
+          href="/"
+          className="shrink-0 whitespace-nowrap text-xl font-black text-white"
+        >
+          Found<span className="text-emerald-400">Link</span> LK
+        </Link>
 
         {/* Navigation Links */}
         <div className="hidden flex-wrap items-center justify-center gap-1 text-sm font-bold text-white md:flex">
           {/* Home */}
-          <Link href="/" className={navClass("/")}>
-            <House className={iconClass} />
-            Home
-          </Link>
 
           {/* User Navigation */}
           {session?.user?.role === "user" && (
             <>
+              <Link href="/" className={navClass("/")}>
+                <House className={iconClass} />
+                Home
+              </Link>
               <Link href="/addItem" className={navClass("/addItem")}>
                 <PackagePlus className={iconClass} />
                 Add Lost Item
@@ -96,6 +97,10 @@ export default function MainHeader() {
           {/* Volunteer Navigation */}
           {session?.user?.role === "volunteer" && (
             <>
+              <Link href="/" className={navClass("/")}>
+                <House className={iconClass} />
+                Home
+              </Link>
               <Link
                 href="/viewMyFoundItem"
                 className={navClass("/viewMyFoundItem")}
@@ -156,6 +161,11 @@ export default function MainHeader() {
               >
                 <ChartNoAxesCombined className={iconClass} />
                 Analytical Summary
+              </Link>
+
+              <Link href="/adminUsers" className={navClass("/adminUsers")}>
+                <UsersRound className={iconClass} />
+                Manage Users
               </Link>
             </>
           )}

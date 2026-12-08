@@ -11,6 +11,7 @@ export async function GET() {
     const totalFound = await Item.countDocuments({ type: "found" });
     const totalResolved = await Item.countDocuments({ resolveStatus: "RESOLVED"});
     const totalVolunteer = await Users.countDocuments({ role: "volunteer"});
+    const totalClaimants = await Users.countDocuments({ role: "user"});
 
     const pendingPosts = await Item.countDocuments({ status: "PENDING" });
     const approvedPosts = await Item.countDocuments({ status: "APPROVED" });
@@ -75,7 +76,8 @@ export async function GET() {
         approvedPosts,
         rejectedPosts,
         totalResolved,
-        totalVolunteer
+        totalVolunteer,
+        totalClaimants
       },
       statusData: [
         { name: "Pending", value: pendingPosts },

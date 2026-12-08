@@ -40,6 +40,13 @@ export async function GET() {
       .populate("lostOwner", "fname lname email phone")
       .sort({ createdAt: -1 });
 
+    requests.forEach((req) => {
+  console.log("Request ID:", req._id);
+  console.log("Status:", req.status);
+  console.log("Requester:", req.requestedBy);
+  console.log("------------------------");
+});
+
     return NextResponse.json({
       success: true,
       requests,

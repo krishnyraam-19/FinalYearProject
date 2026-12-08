@@ -1,77 +1,130 @@
+
 import Link from "next/link";
 
+import {
+  House,
+  PackageSearch,
+  Info,
+  MessagesSquare,
+  Mail,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
+
 export default function Footer() {
+
+  // Common styling for footer links
+  const linkClass =
+    "flex items-center gap-2 text-sm text-slate-400 transition-all duration-200 hover:translate-x-1 hover:text-emerald-400";
+
+  // Common styling for icons
+  const iconClass = "h-4 w-4 shrink-0";
+
   return (
-    <footer className="border-t border-white/10 bg-slate-950 px-10 py-10 text-white">
-      <div className="grid gap-8 md:grid-cols-3">
 
-        {/* Logo */}
-        <div>
-          <h3 className="text-2xl font-black">
-            Found<span className="text-emerald-400">Link</span> LK
-          </h3>
+    <footer className="border-t border-white/10 bg-slate-950 px-6 py-8 text-white md:px-10">
 
-          <p className="mt-3 text-slate-400">
-            Sri Lanka's Lost & Found Management Platform.
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl">
 
-        {/* Quick Links */}
-        <div>
-          <h4 className="mb-4 text-xl font-bold">
-            Quick Links
-          </h4>
+        <div className="grid gap-8 md:grid-cols-3">
 
-          <div className="space-y-3">
+          {/* Logo and Description */}
+          <div>
+
             <Link
               href="/"
-              className="block text-slate-400 hover:text-emerald-400"
+              className="text-xl font-black text-white"
             >
-              Home
+              Found<span className="text-emerald-400">Link</span> LK
             </Link>
 
-            <Link
-              href="/viewItem"
-              className="block text-slate-400 hover:text-emerald-400"
-            >
-              Lost Items
-            </Link>
+            <p className="mt-3 max-w-xs text-sm leading-6 text-slate-400">
+              Sri Lanka's Lost & Found Management Platform.
+            </p>
 
-            <Link
-              href="/about"
-              className="block text-slate-400 hover:text-emerald-400"
-            >
-              About Us
-            </Link>
+            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-emerald-400">
 
-            <Link
-              href="/contact"
-              className="block text-slate-400 hover:text-emerald-400"
-            >
-              Contact Us
-            </Link>
+              <ShieldCheck className={iconClass} />
+
+              Safe. Simple. Reliable.
+
+            </div>
+
           </div>
+
+          {/* Quick Links */}
+          <div>
+
+            <h4 className="mb-4 text-base font-bold text-emerald-400">
+              Quick Links
+            </h4>
+
+            <div className="space-y-3">
+
+              <Link href="/" className={linkClass}>
+                <House className={iconClass} />
+                Home
+              </Link>
+
+              <Link href="/viewItem" className={linkClass}>
+                <PackageSearch className={iconClass} />
+                Lost Items
+              </Link>
+
+              <Link href="/about" className={linkClass}>
+                <Info className={iconClass} />
+                About Us
+              </Link>
+
+              <Link href="/contact" className={linkClass}>
+                <MessagesSquare className={iconClass} />
+                Contact Us
+              </Link>
+
+            </div>
+
+          </div>
+
+          {/* Contact Information */}
+          <div>
+
+            <h4 className="mb-4 text-base font-bold text-emerald-400">
+              Contact
+            </h4>
+
+            <div className="space-y-3">
+
+              <a
+                href="mailto:support@foundlink.lk"
+                className={linkClass}
+              >
+                <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
+                support@foundlink.lk
+              </a>
+
+              <p className="flex items-center gap-2 text-sm text-slate-400">
+
+                <MapPin className="h-4 w-4 shrink-0 text-emerald-400" />
+
+                Colombo, Sri Lanka
+
+              </p>
+
+            </div>
+
+          </div>
+
         </div>
 
-        {/* Contact */}
-        <div>
-          <h4 className="mb-4 text-xl font-bold">
-            Contact
-          </h4>
+        {/* Copyright */}
+        <div className="mt-8 border-t border-white/10 pt-5 text-center text-xs text-slate-500">
 
-          <p className="text-slate-400">
-            support@foundlink.lk
-          </p>
+          © {new Date().getFullYear()} FoundLink LK. All Rights Reserved.
 
-          <p className="mt-2 text-slate-400">
-            Colombo, Sri Lanka
-          </p>
         </div>
+
       </div>
 
-      <div className="mt-8 border-t border-white/10 pt-5 text-center text-slate-500">
-        © 2026 Found Link LK. All Rights Reserved.
-      </div>
     </footer>
   );
 }
