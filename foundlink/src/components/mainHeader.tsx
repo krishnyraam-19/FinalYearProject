@@ -139,7 +139,7 @@ export default function MainHeader() {
             <>
               <Link href="/adminView" className={navClass("/adminView")}>
                 <Package className={iconClass} />
-                View Items
+                Browse Items
               </Link>
 
               <Link href="/approvePosts" className={navClass("/approvePosts")}>
